@@ -1,11 +1,9 @@
 <?php
-session_start();
+
+require_once 'auth.php';
+require_login();
 require_once __DIR__ . '/db.php';
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: index.php");
-    exit('Redirecting to login...');
-}
 
 $categories = db_all($conn, 'SELECT id, name FROM categories ORDER BY name');
 
@@ -16,15 +14,34 @@ $price = '';
 $category_id = 0;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = trim($_POST['title']);
-    $desc = trim($_POST['description']);
+    $title = trim($_POST['title'] ?? '');
+    $desc = trim($_POST['description'] ?? '');
     $price = filter_input(INPUT_POST, 'price', FILTER_VALIDATE_FLOAT);
-    $category_id = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT);
+    $category_id = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT) ?: 0;
 
     //error checks
     if (mb_strlen($title, 'UTF-8') < 3 || mb_strlen($title, 'UTF-8') > 255) {
         $errors[] = "Title must be 3 to 255 characters";
     }
+    if (mb_strlen($desc, 'UTF-8') < 10 || mb_strlen($desc, 'UTF-8') > 2000) {
+        $errors[] = "Description must be 10 to 2000 characters";
+    }
+    if ($price == false || $price === null || $price < 0 || $price > 9999.99) {
+        $errors[] = "Price range must be within $0 to $9999.99";
+    }
+
+    $category = db_one($conn, 'SELECT id FROM categories WHERE id = ?', 'i', [$category_id]);
+    if (!$category) {
+        $errors[] = "Please select a valid category";
+    }
+
+    if (empty($errors)) {
+        db_exec($conn, 'INSERT seller_id, category_id, title, description, price 
+            FROM ', 'iissd');
+        header("Location: listing_details.php");
+        exit();
+    }
+
 }
 ?>
 
@@ -34,7 +51,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browse | OC Marketplace</title>
+    <title>Create or Edit a Listing</title>
 </head>
+
+<body>
+    <h1>Listing Editor</h1>
+    <fieldset>
+        <legend>Create A Listing</legend>
+
+        <label for="title-e">Set Title For Item</label>
+        <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook">
+
+        <label for="desc-e">Describe Item</label>
+        <textarea name="desc-e" id="desc-e" type="text"
+            placeholder="example: in great shape, not required for the course, hardbound cover">
+
+        <label for="price-e">Set Item Price</label>
+        <input name="price-e" id="price-e" type="number" placeholder="67">
+
+        <label for="category-e">Categories</label>
+        <select id="category-e">
+            <option value="clothing">Clothing</option>
+            <option value="electronics">Electronics</option>
+            <option value="books">Textbooks</option>
+        </select>
+    </fieldset>
+</body>
 
 </html>
