@@ -87,6 +87,7 @@ mysqli_close($conn);
         </ul>
     <?php } ?>
 
+    <h1>Register to OC Campus Marketplace</h1>
     <form action="register.php" method="POST">
         <fieldset>
             <legend>Please create your account</legend>

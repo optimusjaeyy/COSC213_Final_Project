@@ -14,7 +14,7 @@ $message = $_GET['message'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Marketplace</title>
+    <title>OC Campus Marketplace</title>
 </head>
 <body>
     <?php // outputs if there is a message
@@ -23,9 +23,10 @@ $message = $_GET['message'] ?? '';
         } 
     ?>
     
+    <h1>OC Campus Marketplace</h1>
     <form action="login.php" method="POST">
         <fieldset>
-            <legend>Please login to Campus Marketplace</legend>
+            <legend>Please login to your account</legend>
             <p>
                 <label for="login_user">Username or Email: </label>
                 <input type="text" id="login_user" name="user" required> 
