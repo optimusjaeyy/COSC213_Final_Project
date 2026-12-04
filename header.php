@@ -1,8 +1,7 @@
 <?php require_once __DIR__ . '/auth.php'; ?>
 <nav>
   <ul>
-    <li><a href="listings.php">Campus Marketplace</a></li>
-    <li><a href="[TEMPORARY]">Browse</a></li> 
+    <li><a href="listings.php">Browse</a></li> 
 
     <!-- If user is logged in: show username, link to sell and item, and logout -->
     <?php if(isset($_SESSION['user_id'])) { ?>
@@ -10,7 +9,7 @@
             <li>Admin</li>
         <?php } ?>
         <li>Hello, <?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8')?>!</li>
-        <li><a href="[TEMPORARY]">List an item</a></li>
+        <li><a href="create-listing.php">List an item</a></li>
         <li><a href="logout.php">Logout</a></li>
     <?php } ?>
            
@@ -19,5 +18,5 @@
         <li><a href="index.php">Log in</a></li>
         <li><a href="register.php">Register</a></li>
     <?php } ?>
-</ul>
+  </ul>
 </nav>
