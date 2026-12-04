@@ -36,9 +36,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        db_exec($conn, 'INSERT seller_id, category_id, title, description, price 
-            FROM ', 'iissd');
-        header("Location: listing_details.php");
+        db_exec(
+            $conn,
+            'INSERT INTO listings(seller_id, category_id, title, description) 
+            VALUES(?, ?, ?, ?, ?)',
+            'iissd',
+            [$_SESSION['user_id'], $category_id, $title, $desc, $price]
+        );
+        header("Location: listing_details.php?id=" . $conn->insert_id);
         exit();
     }
 
@@ -56,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+
     <?php require __DIR__ . '/header.php'; ?>
     <main>
         <h1>Listing Editor</h1>
@@ -72,15 +78,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="price-e">Set Item Price</label>
             <input name="price-e" id="price-e" type="number" placeholder="67"><br>
 
-            <label for="category-e">Categories</label>
-            <select id="category-e">
-                <option value="clothing">Clothing</option>
-                <option value="electronics">Electronics</option>
-                <option value="books">Textbooks</option>
-            </select><br><br>
-
-        </fieldset>
-    </main>
+                <p>
+                    <label for="category-e">Categories</label>
+                    <select name="category_id" id="category-e">
+                        <?php foreach ($categories as $c) { ?>
+                            <option value="<?= (int) $c['id'] ?>">
+                                <?= htmlspecialchars($c['name'], ENT_QUOTES, 'UTF-8') ?>
+                            </option>
+                        <?php } ?>
+                    </select>
+                </p><br><br>
+                <button type="submit">Create Listing</button>
+            </fieldset>
+        </form>
 </body>
 
 </html>
