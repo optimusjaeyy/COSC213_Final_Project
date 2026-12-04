@@ -35,6 +35,7 @@ $listings = db_all($conn, $sql);
         </tr>
         <?php foreach ($listings as $l) { ?>
             <tr>
+                // Data from listings are displayed in rows
                 <td><a href="one-listing.php?id=<?= (int) $l['id'] ?>">
                         <?= htmlspecialchars($l['title'], ENT_QUOTES, 'UTF-8') ?></a></td>
                 <td><?= "$" . number_format($l['price'], 2) ?></td>
