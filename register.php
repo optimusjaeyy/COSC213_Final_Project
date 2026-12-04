@@ -96,6 +96,7 @@ mysqli_close($conn);
                 <label for="reg_username">Username:</label>
                 <input type="text" id="reg_username" name="username" required 
                  value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>">
+                 <span id="username-status"></span>
             </p>
             <p>
                 <label for="email">Email:</label>
@@ -113,5 +114,6 @@ mysqli_close($conn);
     </form>
 
     <p>Already have an account? <a href="index.php">Log in here</a></p>
+    <script src="js/check_username.js"></script>
 </body>
 </html>
