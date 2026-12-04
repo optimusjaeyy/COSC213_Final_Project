@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         db_exec(
             $conn,
-            'INSERT INTO listings(seller_id, category_id, title, description) 
+            'INSERT INTO listings(seller_id, category_id, title, description, price) 
             VALUES(?, ?, ?, ?, ?)',
             'iissd',
             [$_SESSION['user_id'], $category_id, $title, $desc, $price]
