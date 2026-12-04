@@ -4,7 +4,7 @@ require_once __DIR__ . '/db.php';
 
 $sql = "SELECT l.id, l.title, l.price, l.status,
             u.username AS seller,
-            c.name AS category,
+            c.name AS category
         FROM listings l
         INNER JOIN users u ON u.id = l.seller_id
         INNER JOIN categories c ON c.id = l.category_id
@@ -12,7 +12,9 @@ $sql = "SELECT l.id, l.title, l.price, l.status,
             ";
 
 $listings = db_all($conn, $sql);
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -33,7 +35,8 @@ $listings = db_all($conn, $sql);
         </tr>
         <?php foreach ($listings as $l) { ?>
             <tr>
-                <td><?= htmlspecialchars($l['title'], ENT_QUOTES, 'UTF-8') ?></td>
+                <td><a href="one-listing.php?id=<?= (int) $l['id'] ?>">
+                        <?= htmlspecialchars($l['title'], ENT_QUOTES, 'UTF-8') ?></a></td>
                 <td><?= "$" . number_format($l['price'], 2) ?></td>
                 <td><?= htmlspecialchars($l['seller'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($l['category'], ENT_QUOTES, 'UTF-8') ?></td>
