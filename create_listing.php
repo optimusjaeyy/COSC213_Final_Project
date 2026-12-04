@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($desc, 'UTF-8') < 10 || mb_strlen($desc, 'UTF-8') > 2000) {
         $errors[] = "Description must be 10 to 2000 characters";
     }
-    if ($price == false || $price === null || $price < 0 || $price > 9999.99) {
+    if ($price === false || $price === null || $price < 0 || $price > 9999.99) {
         $errors[] = "Price range must be within $0 to $9999.99";
     }
 
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         db_exec(
             $conn,
-            'INSERT INTO listings(seller_id, category_id, title, description) 
+            'INSERT INTO listings(seller_id, category_id, title, description, price) 
             VALUES(?, ?, ?, ?, ?)',
             'iissd',
             [$_SESSION['user_id'], $category_id, $title, $desc, $price]
@@ -48,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -65,19 +64,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <?php require __DIR__ . '/header.php'; ?>
     <main>
+        <p><a href="listings.php">&larr; Back to Browsing</a></p>
+
         <h1>Listing Editor</h1>
-        <fieldset>
-            <legend>Create A Listing</legend>
+        <?php if (!empty($errors)) { ?>
+            <ul>
+                <?php foreach ($errors as $err) { ?>
+                    <li><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
 
-            <label for="title-e">Set Title For Item</label>
-            <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"><br>
+        <form method="POST" action="create_listing.php">
+            <fieldset>
+                <legend>Create A Listing</legend>
 
-            <label for="desc-e">Describe Item</label>
-            <textarea name="desc-e" id="desc-e" type="text"
-                placeholder="example: in great shape, not required for the course, hardbound cover"><br>
+                <p>
+                    <label for="title-e">Set Title For Item</label>
+                    <input name="title" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"
+                        value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
+                </p><br>
 
-            <label for="price-e">Set Item Price</label>
-            <input name="price-e" id="price-e" type="number" placeholder="67"><br>
+                <p>
+                    <label for="desc-e">Describe Item</label>
+                    <textarea name="description" id="desc-e"
+                        placeholder="..."><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></textarea>
+                </p><br>
+
+                <p>
+                    <label for="price-e">Set Item Price</label>
+                    <input name="price" id="price-e" type="number" step="0.01" placeholder="67.67"
+                        value="<?= htmlspecialchars((string) $price, ENT_QUOTES, 'UTF-8') ?>">
+                </p><br>
 
                 <p>
                     <label for="category-e">Categories</label>
@@ -92,6 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit">Create Listing</button>
             </fieldset>
         </form>
+    </main>
 </body>
 
 </html>
