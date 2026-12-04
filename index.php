@@ -17,6 +17,7 @@ $message = $_GET['message'] ?? '';
     <title>OC Campus Marketplace</title>
 </head>
 <body>
+    <?php require __DIR__ . '/header.php'; ?>
     <?php // outputs if there is a message
         if(!empty($message)){
             echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');

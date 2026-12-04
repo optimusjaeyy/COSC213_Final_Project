@@ -79,6 +79,7 @@ mysqli_close($conn);
     <title>Register | Campus Marketplace</title>
 </head>
 <body>
+    <?php require __DIR__ . '/header.php'; ?>
     <?php if (!empty($errors)){ ?>
         <ul>
             <?php foreach ($errors as $error){ ?>
