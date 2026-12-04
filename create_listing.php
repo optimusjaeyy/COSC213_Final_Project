@@ -10,7 +10,7 @@ $categories = db_all($conn, 'SELECT id, name FROM categories ORDER BY name');
 $errors = [];
 $title = '';
 $desc = '';
-$price = '';
+$price = 0;
 $category_id = 0;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
