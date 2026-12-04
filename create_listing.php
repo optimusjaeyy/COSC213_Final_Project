@@ -52,31 +52,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create or Edit a Listing</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <h1>Listing Editor</h1>
-    <fieldset>
-        <legend>Create A Listing</legend>
+    <?php require __DIR__ . '/header.php'; ?>
+    <main>
+        <h1>Listing Editor</h1>
+        <fieldset>
+            <legend>Create A Listing</legend>
 
-        <label for="title-e">Set Title For Item</label>
-        <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"><br>
+            <label for="title-e">Set Title For Item</label>
+            <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"><br>
 
-        <label for="desc-e">Describe Item</label>
-        <textarea name="desc-e" id="desc-e" type="text"
-            placeholder="example: in great shape, not required for the course, hardbound cover"><br>
+            <label for="desc-e">Describe Item</label>
+            <textarea name="desc-e" id="desc-e" type="text"
+                placeholder="example: in great shape, not required for the course, hardbound cover"><br>
 
-        <label for="price-e">Set Item Price</label>
-        <input name="price-e" id="price-e" type="number" placeholder="67"><br>
+            <label for="price-e">Set Item Price</label>
+            <input name="price-e" id="price-e" type="number" placeholder="67"><br>
 
-        <label for="category-e">Categories</label>
-        <select id="category-e">
-            <option value="clothing">Clothing</option>
-            <option value="electronics">Electronics</option>
-            <option value="books">Textbooks</option>
-        </select><br><br>
+            <label for="category-e">Categories</label>
+            <select id="category-e">
+                <option value="clothing">Clothing</option>
+                <option value="electronics">Electronics</option>
+                <option value="books">Textbooks</option>
+            </select><br><br>
 
-    </fieldset>
+        </fieldset>
+    </main>
 </body>
-
 </html>
