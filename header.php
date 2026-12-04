@@ -9,7 +9,7 @@
             <li>Admin</li>
         <?php } ?>
         <li>Hello, <?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8')?>!</li>
-        <li><a href="create-listing.php">List an item</a></li>
+        <li><a href="create_listing.php">List an item</a></li>
         <li><a href="logout.php">Logout</a></li>
     <?php } ?>
            
