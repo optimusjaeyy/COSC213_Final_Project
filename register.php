@@ -77,43 +77,46 @@ mysqli_close($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | Campus Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <?php require __DIR__ . '/header.php'; ?>
-    <?php if (!empty($errors)){ ?>
-        <ul>
-            <?php foreach ($errors as $error){ ?>
-            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
-            <?php } ?>
-        </ul>
-    <?php } ?>
+    <main>
+        <?php if (!empty($errors)){ ?>
+            <ul>
+                <?php foreach ($errors as $error){ ?>
+                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
 
-    <h1>Register to OC Campus Marketplace</h1>
-    <form action="register.php" method="POST">
-        <fieldset>
-            <legend>Please create your account</legend>
-            <p>
-                <label for="reg_username">Username:</label>
-                <input type="text" id="reg_username" name="username" required 
-                 value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>">
-                 <span id="username-status"></span>
-            </p>
-            <p>
-                <label for="email">Email:</label>
-                <input type="text" id="email" name="email" required
-                 value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
-            </p>
-            <p>
-                <label for="reg_password">Password:</label>
-                <input type="password" id="reg_password" name="password" required>
-            </p>
-            <p>
-                <button type="submit">Register</button>
-            </p>
-        </fieldset>
-    </form>
+        <h1>Register to OC Campus Marketplace</h1>
+        <form action="register.php" method="POST">
+            <fieldset>
+                <legend>Please create your account</legend>
+                <p>
+                    <label for="reg_username">Username:</label>
+                    <input type="text" id="reg_username" name="username" required 
+                    value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>">
+                    <span id="username-status"></span>
+                </p>
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required
+                    value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+                </p>
+                <p>
+                    <label for="reg_password">Password:</label>
+                    <input type="password" id="reg_password" name="password" required>
+                </p>
+                <p>
+                    <button type="submit">Register</button>
+                </p>
+            </fieldset>
+        </form>
 
-    <p>Already have an account? <a href="index.php">Log in here</a></p>
-    <script src="js/check_username.js"></script>
+        <p>Already have an account? <a href="index.php">Log in here</a></p>
+        <script src="js/check_username.js"></script>
+    </main>
 </body>
 </html>
