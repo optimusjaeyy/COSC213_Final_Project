@@ -16,3 +16,95 @@
   object-fit: cover; /* crops photos to fill the box without stretching */
   border-radius: 4px;
 }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+/* Colour palette in one place: change these to adjust the whole header */
+:root {
+  --red: #7c0b1d;
+  --red-dark: #8b0a1f;
+  --white: #ffffff;
+}
+
+header.site-header {
+  display: flex;
+  justify-content: space-between; /* name on the left, links pushed to the far right */
+  align-items: center;
+  gap: 2rem;
+
+  background-color: var(--red);
+  margin-bottom: 1rem;
+  padding: 1rem 4vw;
+}
+
+#header-text {
+  font-family: "Bitcount Prop Double", monospace;
+  font-weight: 300;
+  font-size: clamp(
+    1.25rem,
+    3vw,
+    2rem
+  ); /* smaller than before (was up to 3rem) */
+  white-space: nowrap;
+  margin: 0;
+
+  color: var(--white);
+  text-decoration: none;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* spacing between every item */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-text {
+  color: var(--white);
+  font-size: 1.2rem; /* larger greeting for readability */
+  font-weight: 600;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  background-color: var(--white);
+  color: var(--red);
+  padding: 0.6em 1em;
+  border-radius: 5px;
+  font-size: 1em;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.nav-link:hover {
+  background-color: var(--red-dark);
+  color: var(--white);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 0 4vw; /* matches the header's side padding, so everything lines up */
+}
+
+a {
+  text-decoration: none;
+  color: #000000;
+}
