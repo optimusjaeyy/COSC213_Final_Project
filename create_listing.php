@@ -57,54 +57,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create or Edit a Listing</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <p><a href="listings.php">&larr; Back to Browsing</a></p>
+    <?php require __DIR__ . '/header.php'; ?>
+    <main>
+        <p><a href="listings.php">&larr; Back to Browsing</a></p>
 
-    <h1>Listing Editor</h1>
-    <?php if (!empty($errors)) { ?>
-        <ul>
-            <?php foreach ($errors as $err) { ?>
-                <li><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></li>
-            <?php } ?>
-        </ul>
-    <?php } ?>
+        <h1>Listing Editor</h1>
+        <?php if (!empty($errors)) { ?>
+            <ul>
+                <?php foreach ($errors as $err) { ?>
+                    <li><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
 
-    <form method="POST" action="create_listing.php">
-        <fieldset>
-            <legend>Create A Listing</legend>
+        <form method="POST" action="create_listing.php">
+            <fieldset>
+                <legend>Create A Listing</legend>
 
-            <p>
-                <label for="title-e">Set Title For Item</label>
-                <input name="title" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"
-                    value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
-            </p><br>
+                <p>
+                    <label for="title-e">Set Title For Item</label>
+                    <input name="title" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"
+                        value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
+                </p><br>
 
-            <p>
-                <label for="desc-e">Describe Item</label>
-                <textarea name="description" id="desc-e" placeholder="..."><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></textarea>
-            </p><br>
+                <p>
+                    <label for="desc-e">Describe Item</label>
+                    <textarea name="description" id="desc-e"
+                        placeholder="..."><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></textarea>
+                </p><br>
 
-            <p>
-                <label for="price-e">Set Item Price</label>
-                <input name="price" id="price-e" type="number" step="0.01" placeholder="67.67"
-                    value="<?= htmlspecialchars((string) $price, ENT_QUOTES, 'UTF-8') ?>">
-            </p><br>
+                <p>
+                    <label for="price-e">Set Item Price</label>
+                    <input name="price" id="price-e" type="number" step="0.01" placeholder="67.67"
+                        value="<?= htmlspecialchars((string) $price, ENT_QUOTES, 'UTF-8') ?>">
+                </p><br>
 
-            <p>
-                <label for="category-e">Categories</label>
-                <select name="category_id" id="category-e">
-                    <?php foreach ($categories as $c) { ?>
+                <p>
+                    <label for="category-e">Categories</label>
+                    <select name="category_id" id="category-e">
+                        <?php foreach ($categories as $c) { ?>
                             <option value="<?= (int) $c['id'] ?>">
                                 <?= htmlspecialchars($c['name'], ENT_QUOTES, 'UTF-8') ?>
                             </option>
-                    <?php } ?>
-                </select>
-            </p><br><br>
-            <button type="submit">Create Listing</button>
-        </fieldset>
-    </form>
+                        <?php } ?>
+                    </select>
+                </p><br><br>
+                <button type="submit">Create Listing</button>
+            </fieldset>
+        </form>
 </body>
 
 </html>
