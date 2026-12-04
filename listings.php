@@ -25,6 +25,7 @@ $listings = db_all($conn, $sql);
 </head>
 
 <body>
+    <?php require __DIR__ . '/header.php'; ?>
     <h1>Browse Listings</h1>
     <table border="1" cellpadding="6">
         <tr>

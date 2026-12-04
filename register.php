@@ -79,6 +79,7 @@ mysqli_close($conn);
     <title>Register | Campus Marketplace</title>
 </head>
 <body>
+    <?php require __DIR__ . '/header.php'; ?>
     <?php if (!empty($errors)){ ?>
         <ul>
             <?php foreach ($errors as $error){ ?>
@@ -87,6 +88,7 @@ mysqli_close($conn);
         </ul>
     <?php } ?>
 
+    <h1>Register to OC Campus Marketplace</h1>
     <form action="register.php" method="POST">
         <fieldset>
             <legend>Please create your account</legend>
