@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+
     <?php require __DIR__ . '/header.php'; ?>
     <main>
         <p><a href="listings.php">&larr; Back to Browsing</a></p>
@@ -109,6 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit">Create Listing</button>
             </fieldset>
         </form>
+    </main>
 </body>
 
 </html>
