@@ -60,21 +60,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <legend>Create A Listing</legend>
 
         <label for="title-e">Set Title For Item</label>
-        <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook">
+        <input name="title-e" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"><br>
 
         <label for="desc-e">Describe Item</label>
         <textarea name="desc-e" id="desc-e" type="text"
-            placeholder="example: in great shape, not required for the course, hardbound cover">
+            placeholder="example: in great shape, not required for the course, hardbound cover"><br>
 
         <label for="price-e">Set Item Price</label>
-        <input name="price-e" id="price-e" type="number" placeholder="67">
+        <input name="price-e" id="price-e" type="number" placeholder="67"><br>
 
         <label for="category-e">Categories</label>
         <select id="category-e">
             <option value="clothing">Clothing</option>
             <option value="electronics">Electronics</option>
             <option value="books">Textbooks</option>
-        </select>
+        </select><br><br>
+
     </fieldset>
 </body>
 
