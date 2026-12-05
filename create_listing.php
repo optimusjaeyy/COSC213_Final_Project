@@ -35,13 +35,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = "Please select a valid category";
     }
 
+    // *big section: file upload checks & builds temp filename, does not check actual file yet
+    $newName = null; //temp
+    $file = $_FILES['photo'] ?? null;
+
+    // safeguard: the checks inside would only be run if the user actually chose a file
+    if ($file !== null && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            //any error code besides err okay
+            $errors[] = 'Photo upload failed, please try again';
+        } elseif ($file['size'] > 2 * 1024 * 1024) {
+            $errors[] = 'Photo exceeds 2 MB limit';
+        } else {
+            // MIME - Multipurpose Internet Mail Extensions
+            // used to identify content types
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mime = $finfo->file($file['tmp_name']);
+
+            $allowed = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp'
+            ];
+
+            if (!isset($allowed[$mime])) {
+                $errors[] = 'Photo must be: .jpg, .png, or .webp';
+            } else {
+                $newName = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+            }
+        }
+
+    }
+
     if (empty($errors)) {
+        $imgPath = null;
+        if ($newName !== null) {
+            // if false, it means that php couldnt save the file in the permanent spot
+            // while the temp file would be deleted bc of the move...
+            if (
+                move_uploaded_file(
+                    $file['tmp_name'],
+                    __DIR__ . '/uploads/' . $newName
+                )
+            ) {
+                $imgPath = 'uploads/' . $newName;
+            } else {
+                $errors[] = 'Could not save the photo. Please try again';
+            }
+        }
+
         db_exec(
             $conn,
-            'INSERT INTO listings(seller_id, category_id, title, description, price) 
-            VALUES(?, ?, ?, ?, ?)',
-            'iissd',
-            [$_SESSION['user_id'], $category_id, $title, $desc, $price]
+            'INSERT INTO listings(seller_id, category_id, title, description, price, img_path) 
+            VALUES(?, ?, ?, ?, ?, ?)',
+            'iissds',
+            [$_SESSION['user_id'], $category_id, $title, $desc, $price, $imgPath]
         );
         header("Location: listing_details.php?id=" . $conn->insert_id);
         exit();
