@@ -75,30 +75,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </ul>
         <?php } ?>
 
-        <form method="POST" action="create_listing.php">
+        <form method="POST" action="create_listing.php" enctype="multipart/form-data">
             <fieldset>
                 <legend>Create A Listing</legend>
 
                 <p>
-                    <label for="title-e">Set Title For Item</label>
+                    <label for="title-e">Set Title For Item</label><br>
                     <input name="title" id="title-e" type="text" placeholder="e.g. CMNS 113 textbook"
                         value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
-                </p><br>
+                </p><br><br>
 
                 <p>
-                    <label for="desc-e">Describe Item</label>
+                    <label for="desc-e">Describe Item</label><br>
                     <textarea name="description" id="desc-e"
                         placeholder="..."><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></textarea>
-                </p><br>
+                </p><br><br>
 
                 <p>
-                    <label for="price-e">Set Item Price</label>
+                    <label for="price-e">Set Item Price</label><br>
                     <input name="price" id="price-e" type="number" step="0.01" placeholder="67.67"
                         value="<?= htmlspecialchars((string) $price, ENT_QUOTES, 'UTF-8') ?>">
-                </p><br>
+                </p><br><br>
 
                 <p>
-                    <label for="category-e">Categories</label>
+                    <label for="category-e">Categories</label><br>
                     <select name="category_id" id="category-e">
                         <?php foreach ($categories as $c) { ?>
                             <option value="<?= (int) $c['id'] ?>">
@@ -107,6 +107,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php } ?>
                     </select>
                 </p><br><br>
+                <p>
+                    <label for="photo-e">Upload Item Photo</label><br>
+                    <input name="photo" id="photo-e" type="file" accept="image/*">
+                </p>
                 <button type="submit">Create Listing</button>
             </fieldset>
         </form>
